@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-noto-devanagari), var(--font-plus-jakarta), sans-serif;
+  --font-display: var(--font-tiro-marathi), var(--font-noto-devanagari), serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --color-ivory: #fcfaf6;
+  --color-sandstone: #efe4d2;
+  --color-saffron: #c25b00;
+  --color-saffron-dark: #9c4700;
+  --color-gold: #c99316;
+  --color-gold-soft: #fbf3dc;
+  --color-ink: #231810;
+  --color-ink-muted: #6b5340;
+  --color-emerald-sacred: #15803d;
+  --color-kumkum: #b42318;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #fcfaf6;
+  color: #231810;
+  overflow-x: hidden;
+}
+
+/* Subtle serene radial aura behind page tops */
+.sacred-canvas {
+  background-color: #fcfaf6;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(234, 179, 8, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 95% 20%, rgba(194, 91, 0, 0.05), transparent 60%);
+}
+
+.temple-card {
+  background: #ffffff;
+  border: 1px solid #efe4d2;
+  box-shadow: 0 8px 30px -14px rgba(120, 53, 15, 0.09);
+}
+
+.temple-card-hover {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.temple-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #e3c99b;
+  box-shadow: 0 14px 36px -14px rgba(146, 64, 14, 0.16);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek horizontal scrollbar for mobile pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gentle audio visualizer pulse */
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.wave-bar-1 { animation: waveBar 0.85s ease-in-out infinite; }
+.wave-bar-2 { animation: waveBar 0.65s ease-in-out 0.15s infinite; }
+.wave-bar-3 { animation: waveBar 0.95s ease-in-out 0.3s infinite; }
+.wave-bar-4 { animation: waveBar 0.75s ease-in-out 0.1s infinite; }
+
+/* Decorative double border for official sacred Tirupati receipts */
+.receipt-border {
+  border: 2px solid #c99316;
+  outline: 4px solid #fbf3dc;
+  box-shadow: 0 20px 50px -20px rgba(120, 53, 15, 0.18);
+  background:
+    linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-clean {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    border: none !important;
+  }
+  .receipt-border {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
